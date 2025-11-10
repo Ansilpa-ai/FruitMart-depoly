@@ -1,0 +1,62 @@
+.login-page{
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: grey;
+    background-image: url('../Images/Fruitsback3.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    margin-left: -40px;
+}
+
+.login-form{
+    width: 300px;
+    height: 400px;
+    background-color: rgb(43, 97, 179);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.login-form h1{
+    color: cornflowerblue;
+    cursor: pointer;
+}
+
+.login-form input{
+    background-color: cornflowerblue;
+    padding: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    
+}
+
+.login-form input:hover{
+    background-color: rgb(70, 128, 236);
+    
+}
+
+
+.login-button1{
+    margin: 10px;
+    background-color: rgb(50, 50, 156);
+}
+
+.login-button2{
+    margin: 10px;
+    background-color: rgb(50, 50, 156);
+}
+
+.login-button1:hover {
+  background-color: cornflowerblue;
+}
+
+.login-button2:hover{
+    background-color: cornflowerblue;
+}

@@ -1,0 +1,96 @@
+*{
+     margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,body{
+    margin: 0;
+    padding: 0;
+    height: auto;
+    overflow-y: auto;
+    width: 100%;
+    overflow-x: hidden;
+}
+.home-navbar{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 80px;
+    background-color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+.navbar-name h2{
+    font-size: large;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color: rgb(7, 164, 7);
+    cursor: pointer;
+}
+.navbar-list ul{
+    text-decoration: none;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+.navbar-list ul li{
+    list-style: none;
+    font-weight: 600;
+    font-size: large;
+    padding: 20px ;
+    padding-top:7px;
+    cursor: pointer;
+    color: rgb(104, 102, 102);
+}
+.navbar-login button{
+    background-color: rgb(7, 164, 7);
+    color: white;
+    font-weight: 500;
+    font-size: large;
+    padding: 8px 20px;
+    border-radius: 5px;
+    border: none;
+   cursor: pointer;
+}
+/* center */
+.home-center{
+    width: 100vw;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background-image: url('./Homeimage/homeback3.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.home-center h1{
+     margin-left: 150px;
+     padding: 15px;
+    color: rgb(7, 164, 7);
+}
+.home-center p{
+    margin-left: 180px;
+    color: grey;
+    font-size: larger;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.firstp{
+    margin-top: 80px;
+}
+.home-center button{
+    margin-left: 180px;
+    margin-top: 30px;
+    padding: 12px 26px;
+    border-radius: 20px;
+    color: white;
+    background-color: rgb(7, 164, 7);
+    font-size:medium;
+    border: 2px solid grey;
+}
+
+
+
