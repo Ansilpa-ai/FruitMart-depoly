@@ -11,49 +11,8 @@ html,body{
     width: 100%;
     overflow-x: hidden;
 }
-.home-navbar{
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 80px;
-    background-color: white;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-}
-.navbar-name h2{
-    font-size: large;
-    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-    color: rgb(7, 164, 7);
-    cursor: pointer;
-}
-.navbar-list ul{
-    text-decoration: none;
-    margin-top: 15px;
-    display: flex;
-    justify-content: space-between;
-}
-.navbar-list ul li{
-    list-style: none;
-    font-weight: 600;
-    font-size: large;
-    padding: 20px ;
-    padding-top:7px;
-    cursor: pointer;
-    color: rgb(104, 102, 102);
-}
-.navbar-login button{
-    background-color: rgb(7, 164, 7);
-    color: white;
-    font-weight: 500;
-    font-size: large;
-    padding: 8px 20px;
-    border-radius: 5px;
-    border: none;
-   cursor: pointer;
-}
+
+
 /* center */
 .home-center{
     width: 100vw;
@@ -71,15 +30,18 @@ html,body{
      margin-left: 150px;
      padding: 15px;
     color: rgb(7, 164, 7);
+    cursor: pointer;
 }
 .home-center p{
     margin-left: 180px;
     color: grey;
     font-size: larger;
     font-family: Arial, Helvetica, sans-serif;
+    cursor: pointer;
 }
 .firstp{
     margin-top: 80px;
+    cursor: pointer;
 }
 .home-center button{
     margin-left: 180px;
@@ -89,8 +51,111 @@ html,body{
     color: white;
     background-color: rgb(7, 164, 7);
     font-size:medium;
-    border: 2px solid grey;
+    border: none;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.home-center button:hover{
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 
+/* Popup styles */
 
+.popup-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(2px);
+}
+
+.popup-content{
+    background: #fff;
+    border-radius: 20px;
+    padding: 40px 30px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: popup-appear 0.3s ease;
+}
+
+@keyframes popup-appear {
+   from{
+    transform: scale(0.9);
+    opacity: 0;
+   }
+   to{
+    transform: scale(1);
+    opacity: 1;
+   }
+}
+
+.popup-content h2{
+    margin-bottom: 20px;
+    color: #2a7a2e;
+}
+
+.popup-options{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.popup-options div{
+    background: #eafae9;
+    border: 2px solid #2a7a2e;
+    border-radius: 12px;
+    padding: 12px 0;
+    cursor: pointer;
+    font-weight: 600;
+    color: #2a7a2e;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.popup-options div img{
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.popup-options div:hover{
+    background: #2a7a2e;
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+ 
+.popup-options div:hover img{
+    filter: brightness(10);
+}
+
+.close-btn{
+    background: #2a7a2e;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 20px;
+    cursor: pointer;
+    font-weight: 600;
+     transition: all 0.3s ease;
+}
+.close-btn:hover{
+    background: #1d531f;
+}

@@ -17,12 +17,7 @@ import coconut from '../Second-section/Secondimage/coconut.jpg'
 import kiwi from '../Second-section/Secondimage/kiwi.jpg'
 import blueberry from '../Second-section/Secondimage/blueberry.jpg'
 
-import banana from '../Second-section/Secondimage/bananaNendran.jpg'
-import banana2 from '../Second-section/Secondimage/bananaRobusta.jpg'
-import banana3 from '../Second-section/Secondimage/bananaNjalipoovan.jpg'
-import banana4 from '../Second-section/Secondimage/bananaPoovan.jpg'
-import banana5 from '../Second-section/Secondimage/bananaPalayankodan.jpg'
-import banana6 from '../Second-section/Secondimage/redBanana.jpg'
+
 
 const Second = () => {
   return (
@@ -148,73 +143,18 @@ const Second = () => {
               <button className='add-to-cart'>ADD TO CART <span className='plus'><i class="fa-solid fa-circle-plus"></i></span></button>
             </div>
 
-<div className='home-second-box-items1'>
+{/* <div className='home-second-box-items1'>
               <img src={passionfruit} alt="" /> 
               <h2>Passionfruit</h2>
               <p className='p'>Fresh Fruit</p>
               <h3>Rs.150/kg</h3>
              <button className='add-to-cart'>ADD TO CART <span className='plus'><i class="fa-solid fa-circle-plus"></i></span></button>
-            </div>
+            </div> */}
 
 
           </div>
 
-          <div className='home-second-box2'>
-
-
- <h1>Get Offer on Organic Fruit</h1>
-
-             <div className='home-second-box2-items1'>
-              <img src={banana} alt="" /> 
-             <h2>Banana Nendran</h2>
-             <p className='p'>Fresh Fruit</p>
-             <h3>Rs.49/kg</h3>
-             <button className='add-to-cart'>ADD TO CART <span className='plus'><i class="fa-solid fa-circle-plus"></i></span></button>
-            </div>
-
-            <div className='home-second-box2-items1'>
-              <img src={banana5} alt="" /> 
-             <h2>Banana Palayamthodan</h2>
-             <p className='p'>Fresh Fruit</p>
-             <h3>Rs.30/kg</h3>
-             <button className='add-to-cart'>ADD TO CART <span className='plus'><i class="fa-solid fa-circle-plus"></i></span></button>
-            </div>
-
-
-            <div className='home-second-box2-items1'>
-              <img src={banana3} alt="" /> 
-             <h2>Banana Njalipoovan</h2>
-             <p className='p'>Fresh Fruit</p>
-             <h3>Rs.40/kg</h3>
-             <button className='add-to-cart'>ADD TO CART <span className='plus'><i class="fa-solid fa-circle-plus"></i></span></button>
-            </div>
-
-           <div className='home-second-box2-items1'>
-              <img src={banana4} alt="" /> 
-             <h2>Banana Poovan</h2>
-             <p className='p'>Fresh Fruit</p>
-             <h3>Rs.40/kg</h3>
-             <button className='add-to-cart'>ADD TO CART <span className='plus'><i class="fa-solid fa-circle-plus"></i></span></button>
-            </div>
-
-             <div className='home-second-box2-items1'>
-              <img src={banana2} alt="" /> 
-             <h2>Banana Robust</h2>
-             <p className='p'>Fresh Fruit</p>
-             <h3>Rs.48/kg</h3>
-             <button className='add-to-cart'>ADD TO CART <span className='plus'><i class="fa-solid fa-circle-plus"></i></span></button>
-            </div>
-
-            <div className='home-second-box2-items1'>
-              <img src={banana6} alt="" /> 
-             <h2>Red Banana</h2>
-             <p className='p'>Fresh Fruit</p>
-             <h3>Rs.65/kg</h3>
-             <button className='add-to-cart'>ADD TO CART <span className='plus'><i class="fa-solid fa-circle-plus"></i></span></button>
-            </div>
-
-          </div>
-
+         
         </div>
   )
 }

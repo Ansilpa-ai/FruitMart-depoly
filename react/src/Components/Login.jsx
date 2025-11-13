@@ -61,8 +61,9 @@ import '../Components/Login.css'
     <input type="password" name='password' placeholder='Enter Password' onChange={handleChange} />
    </p>
    <button className='login-button1'>Sign In</button>
+   <button className='login-button2' onClick={()=>{navigate('/register')}} >Register</button>
   </form>
-  <button className='login-button2' onClick={()=>{navigate('/register')}} >Register</button>
+  
     </div>
   </div>
   
