@@ -1,68 +1,61 @@
- html,body{
- height: 100%;
- margin: 0;
- padding: 0;
- overflow: hidden;
-}
-
-.page-background{
+.register-page{
     height: 100vh;
     width: 100vw;
-    margin: 0;
-    padding: 0;
-    margin-left: -40px;
-    box-sizing: border-box;
-    background-image: url('../Images/Fruitsback.jpg');
+    background-image: url('../Images/Fruitsback3.jpg');
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     display: flex;
     align-items: center;
-    justify-content: center;
-    
-    
+    justify-content: center;   
 }
-.register-form{
-background-color: rgb(58, 58, 45);
-padding: 40px ;
-border-radius: 20px;
+.register-box{
+ width: 350px;
+ padding: 40px 35px;
+ background: rgba(255, 255, 255, 0.3);
+ backdrop-filter: blur(7px);
+ border-radius: 22px;
+ box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+ text-align: center;
 }
-.register-form h1{
-    cursor: pointer;
+.register-box h1{
+    color: #2b3a55;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    font-weight: 700;
 }
-.inp{
-    width: 70%;
-    padding: 10px;
-    border-radius: 8px;
-    margin: 10px 0;
-    border: none;
+.register-box input{
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1.5px solid #ccc;
+    border-radius: 10px;
+    background: white;
+    color: #333;
     outline: none;
     font-size: 15px;
-    background-color: rgb(77, 73, 73);
+    transition: 0.3s ease; 
 }
-.inp:hover{
-    cursor: pointer;
-    background-color: rgb(89, 104, 82);
+.register-box input:focus{
+    border-color: #2b7a2e;
+    box-shadow: 0 0 8px rgba(43, 122, 46, 0.25);
 }
 
-
-.regbutton{
-    width: 70%;
-    padding: 10px;
+.register-btn{
+    width: 100%;
+    padding: 12px;
     border: none;
-    background-color: rgb(66, 111, 233);
+    background-color: #2b7a2e;
     color: white;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s ease;
 }
-.regbutton:hover{
-    background-color: rgb(37, 99, 216);
-    
-}
-.regbutton2{
-    background-color: rgb(50, 48, 48);
-    
+.register-btn:hover{
+    background-color: #1d531f;
+    transform: translateY(-2px);
 }
 
 

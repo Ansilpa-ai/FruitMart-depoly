@@ -1,56 +1,107 @@
 import React from 'react'
 import { useState } from 'react'
 import '../Home/Home.css'
-import Second from '../Second-section/Second'
-import OfferSection from '../Third-section/OfferSection'
-import SpecialOffer from '../Fourth-Section/SpecialOffer'
-import Footer from '../Footer-Section/Footer'
+import axios from 'axios'
 import { useNavigate } from 'react-router-dom'
-import Dates from '../Fourth-Section/DatesImages/Ajwa.jpg'
-import Banana from '../Third-Section/OfferImages/bananaNendran.jpg'
-import Fruits from '../Second-section/Secondimage/Fruits.jpg'
+
 
 
 const Home = () => {
 
-  const navigate = useNavigate()
+ const [state,setState] = useState({
+  email:"",
+  password:""
+ })
+
+ const navigate = useNavigate()
 
   const [showPopup, setShowPopup] = useState(false)
+
+ const handleChange = (e) =>{
+  setState({...state,[e.target.name]:e.target.value})}
+
+  const handleSubmit = (e) =>{
+    e.preventDefault()
+    try{
+     axios.post("http://localhost:9000/login",state)
+     .then((res)=>{
+      const response = res.data
+      alert(response.msg)
+      console.log(response.id)
+      if(response.status===200){
+        if(response.role ==="admin"){
+          console.log(response.msg)
+          navigate('/admin/adminview')
+        }
+        else{
+          sessionStorage.setItem('id',response.id);
+          sessionStorage.setItem('username',response.username);
+          navigate('/user/userview')
+        }
+        console.log(sessionStorage.getItem('id'))
+        console.log(sessionStorage.getItem('username'))
+      }
+      else{
+        console.log("Wrong status code")
+      }
+     })
+     .catch((err)=>{
+      console.error("Error",err)
+     })
+    }
+    catch(err){
+      console.log(err)
+    }
+  }
+
+  
 
 
   return (
     <div className='home-outline'>
-
+       
         <div className='home-center'>
+          <div className="name">
+        <h1 className='site-name'><i class="fa-solid fa-lemon"></i>FruitMart</h1>
+       </div>
       <p className='firstp'>Welcome to FruitMart</p>
-      <h1>Always Best Fruits 
+      <h1 className='home-h1'>Always Best Fruits 
         <br />For Everyone</h1>
       <p>Anytime-Anywhere</p>
       <button onClick={()=>setShowPopup(true)}>Shop now</button>
+        </div>
+        <div className='home-footer'>
+         <p className='footer-p'>
+        @2025 all rights reserved by FruitMart.
+          </p>
         </div>
 
             {/* Popup Model */}
               
               { showPopup && (
                   <div className='popup-overlay' onClick={()=>setShowPopup(false)}>
-                     <div className='popup-content' onClick={(e)=>e.stopPropagation()}>
-                       <h2>Choose Your Category</h2>
-                        <div className='popup-options'>
-                        <div onClick={()=>navigate("/second")}><img src={Fruits} /><span>Fruits</span></div>
-                          <div onClick={()=>navigate("/offer")}><img src={Banana} /><span>Banana</span></div>
-                          <div onClick={()=>navigate("/Special")}><img src={Dates} /><span>Dates</span></div>
-                        </div>
-                        <button className='close-btn' onClick={()=>setShowPopup(false)}>
-                          Close
-                        </button>
+                     <div className='login-popup-container' onClick={(e)=>e.stopPropagation()}>
+                       <h1 className='popup-login-title'>LOGIN</h1>
+                        <form className='popup-login-form' onSubmit={handleSubmit}>
+                         <input type="email" name='email' placeholder='Email ID' onChange={handleChange}/>
+                        <input type="password" name='password' placeholder='Enter Password' onChange={handleChange} />
+                       <button className='login-button1'>
+                        Sign In
+                       </button>
+                        <button className='login-button2' onClick={()=>navigate("/register")}>
+                        Register
+                       </button>
+                       </form>
+
+                       
                      </div>
                   </div>
               )}
 
-        <Second/>
-        <OfferSection/>
-        <SpecialOffer/>
-        <Footer/>
+        {/* <Second/> */}
+        {/* <OfferSection/> */}
+        {/* <SpecialOffer/> */}
+        {/* <Footer/> */}
  
     </div>
   )

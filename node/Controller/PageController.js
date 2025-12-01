@@ -37,7 +37,7 @@ const Login = async(req,res)=>{
         
         if(user){
             if ( await bcrypt.compare(String(password),String(user.password))){
-                res.json({msg:"Login Successful",role:user.role,status:200,id:user._id})
+                res.json({msg:"Login Successful",role:user.role,status:200,id:user._id,username:user.username})
                  console.log("User found:",user)
             }
             else{
@@ -53,29 +53,32 @@ const Login = async(req,res)=>{
     }
 }
 
-const addProduct = (req,res)=>{
+const addProduct = async(req,res)=>{
     try{
-    const {productname,price,quantity} = req.body
+    const {productname,price,quantity,category} = req.body
     const image = req.files.map((file)=>file.path)
+    // const image  = req.file ? req.file.filename : null ;
     const product = new productModel({
         productname,
         price,
         quantity,
-        image
+        image,
+        category
     })
-    product.save()
+   await product.save()
     console.log(product)
     res.json("Product Added Successfully")
     }
     catch(err){
      console.log("Error",err)
+     res.status(500).json("Server Error")
     }
 }
 
 const viewProduct = async(req,res) =>{
     try{
-        const product = await productModel.find({})
-        res.json(product)
+        const products = await productModel.find({})
+        res.json(products)
     }
     catch(err){
         console.log("Error",err)
@@ -110,66 +113,89 @@ const editProduct = async(req,res)=>{
 const updateProduct = async(req,res)=>{
     try{
      const id = req.params.id
-     const {price,quantity} = req.body
-     await productModel.updateOne({_id:id},{price,quantity})
+     const {price,quantity,category} = req.body
+     await productModel.updateOne({_id:id},{price,quantity,category})
      res.json("Product Updated")
     }
     catch(err){
-        console.log("Error",err)
+        res.status(500).json("Server Error")
     }
 }
 
 const addCart = async(req,res)=>{
-    const {userId,productId,quantity} = req.body
     try{
-    let cart = await cartModel.findOne({userId:userId})
-    console.log(cart)
-    if(cart){
-        const itemIndex = cart.Items.findIndex((item)=>item.productId==productId)
-        if(itemIndex > -1){
-            cart.Items[itemIndex].quantity+=quantity
+     const userId = req.params.id
+    const {productId,quantity} = req.body
+
+    let cartItem = await cartModel.findOne({userId,productId})
+    
+    if(cartItem){
+        cartItem.quantity += Number(quantity)
+        await cartItem.save()
+        return res.status(200).json({message:"Updated existing item",data:cartItem})
         }
-        else{
-            cart.Items.push({productId,quantity})
-        }
-        await cart.save()
-        return res.status(200).json("Added to Existing Cart")
-    }
-    else{
-        cart = new cartModel({
-            userId,
-            Items:[{
-                productId,
-                quantity
-            }]
-        });
-        await cart.save()
-        return res.status(200).json("Added to NewCart")
-    }
+        
+       const newItem = new cartModel({userId,productId, quantity: Number(quantity)});
+        await newItem.save()
+        res.status(200).json({message:"Added new item",data:newItem})
     }
     catch(err){
       console.log("Error",err)
-      return res.status(400).json("Not added due to an error")
+     res.status(500).json({message:"Error adding to cart"})
     }
 }
+
+
 
 const viewCart = async(req,res) =>{
-    const userId = req.params.id
-    console.log(userId)
+
     try{
-     const cart = await cartModel.findOne({userId:userId})
-     .populate('Items.productId')
-     if(!cart){
-        res.json("Cart is empty")
-     }
-     else{
-        res.json(cart)
-     }
-    }
+    const userId = req.params.id
+    
+     const items = await cartModel.find({userId}).populate("productId")
+     
+        res.status(200).json({message:"Cart loaded",data:items})
+       }
     catch(err){
       console.log("Error",err)
-      res.json("Cart error")
+      res.status(400).json({message:"Error loading cart"})
     }
 }
 
-module.exports = {RegUser,Login,addProduct,viewProduct,deleteProduct,editProduct,updateProduct,addCart,viewCart}
+
+// Update Cart Quantity
+
+const updateCartQuantity = async(req,res) =>{
+    try{
+        const {cartId,quantity} = req.body
+        const cartItem = await cartModel.findById(cartId)
+         if(!cartItem){
+            return res.status(404).json({message:"cart item not found"})
+         }
+        
+         if(quantity <= 0){
+            await cartModel.findByIdAndDelete(cartId)
+            return res.status(200).json({message:"Item removed (qty=0)"})
+         }
+         cartItem.quantity = quantity
+         await cartItem.save()
+
+         res.status(200).json({message:"Quantity uploaded",cartItem})
+    }
+    catch(err){
+        console.log("Error updating quantity:",err)
+        res.status(500).json({message:"Server Error"})
+    }
+}
+
+
+
+
+
+
+
+
+module.exports = {RegUser,Login,addProduct,viewProduct,deleteProduct,
+                   editProduct,updateProduct,
+                   addCart,viewCart,
+                   updateCartQuantity}

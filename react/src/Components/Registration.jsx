@@ -38,25 +38,24 @@ const handleChange = (e) =>{
   return (
    <>
    
-   <div className='page-background'>
-    <div className='register-form'>
+   <div className='register-page'>
+    <div className='register-box'>
      <h1>REGISTER</h1>
     <form action="" onSubmit={handleSubmit}>
-     <p>
-      <input className='inp' type="text" name='username' onChange={handleChange} placeholder='Enter Name' />
-     </p>
-     <p>
-      <input className='inp' type="email" name='email' onChange={handleChange} placeholder='Enter Email' />
-     </p>
-     <p>
-      <input className='inp' type="password" name='password' onChange={handleChange} placeholder='Enter Password' />
-     </p>
-     <button className='regbutton'>Submit</button>
+     
+      <input type="text" name='username' onChange={handleChange} placeholder='Full Name' />
+     
+     
+      <input type="email" name='email' onChange={handleChange} placeholder='Email ID' />
+     
+      <input type="password" name='password' onChange={handleChange} placeholder='Create Password' />
+     
+     <button className='register-btn'>Submit</button>
     </form>
     </div>
    
     </div>
-     <button className='regbutton2' onClick={()=>{navigate('/login')}} >Login</button>
+    
     
    </>
   )

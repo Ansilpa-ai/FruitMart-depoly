@@ -31,9 +31,11 @@ import '../Components/Login.css'
         }
         else{
           sessionStorage.setItem('id',response.id);
+          sessionStorage.setItem('username',response.username)
           navigate('/user/userview')
         }
         console.log(sessionStorage.getItem('id'))
+        console.log(sessionStorage.getItem('username'))
       }
       else{
         console.log("Wrong status code")

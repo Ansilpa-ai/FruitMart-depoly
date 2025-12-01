@@ -2,18 +2,24 @@ import React from "react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import './Addproduct.css'
+import AdminLayout from "./AdminLayout";
 
 export default function Addproduct(){
 
     const [product,setProduct] = useState({})
     const [image,setImage] = useState(null)
+    const [preview,setPreview] = useState(null)
+    const [category,setCategory] = useState("")
     const navigate = useNavigate()
 
     const handleChange = (e) =>{
         setProduct({...product,[e.target.name]:e.target.value})
     }
     const handleImage = (e) =>{
-        setImage(e.target.files[0])
+      const file = e.target.files[0]
+        setImage(file)
+      setPreview(URL.createObjectURL(file))  
     }
 
     const handleSubmit = (e) =>{
@@ -25,8 +31,8 @@ export default function Addproduct(){
         if(image){
             formdata.append("image",image)
         }
-    
-        try{
+        formdata.append("category",category)
+        
           axios.post("http://localhost:9000/addproduct",formdata,
             {headers:{"Content-Type":"multipart/form-data"}})
             .then((res)=>{
@@ -36,32 +42,48 @@ export default function Addproduct(){
             .catch((err)=>{
                 console.log(err)
             })
-        }
-        catch(err){
-         console.log("Error",err)
-        }
     }
 
     return(
         <>
-        <h1>ADD PRODUCT</h1>
-        <form action="" onSubmit={handleSubmit}>
-          <p>
-            <input type="text" name="productname" onChange={handleChange} placeholder="Productname" />
-          </p>
-          <p>
-            <input type="text" name="price" onChange={handleChange} placeholder="Price" />
-          </p>
-          <p>
-            <input type="text" name="quantity" onChange={handleChange} placeholder="Quantity" />
-          </p>
-          <p>
-            <input type="file" name="image" onChange={handleImage} />
-          </p>
-          <p>
-            <input type="submit" value="submit" />
-          </p>
+        <AdminLayout>
+        <div className="addproduct-container">
+          <div className="addproduct-card">
+            <h1>Add New Product</h1>
+      <form action="" onSubmit={handleSubmit}>
+          
+           <label>Product Name</label>
+            <input type="text" name="productname" onChange={handleChange} placeholder="Enter Product name" required/>
+          
+          <label>Price</label>
+            <input type="text" name="price" onChange={handleChange} placeholder="Enter Price" required/>
+          
+          <label>Quantity</label>
+            <input type="text" name="quantity" onChange={handleChange} placeholder="Enter Quantity" required/>
+          
+          <label>Upload Image</label>
+            <input type="file" name="image" onChange={handleImage} accept="image/*"/>
+
+            <select onChange={(e)=>setCategory(e.target.value)}>
+              <option value="">Select Category</option>
+              <option value="Dates">Dates</option>
+              <option value="Banana">Banana</option>
+              <option value="Fruits">Fruits</option>
+            </select>
+          
+            {preview && (
+              <img src={preview} alt="preview" className="preview-img"/>
+            )}
+
+            <button type="submit" className="submit-btn">
+             Add Product
+            </button>
+          
         </form>
+          </div>
+        </div>
+        
+        </AdminLayout>
         </>
     )
 }
